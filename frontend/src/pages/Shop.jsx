@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 
@@ -73,7 +73,9 @@ function Shop() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
 
+  // filter products by search , category and price
   const filteredProducts = products
     .filter((product) => {
       const matchesSearch = product.name
@@ -90,6 +92,23 @@ function Shop() {
       if (sort === "high-low") return b.price - a.price;
       return 0;
     });
+
+  // Product per page
+  const productsPerPage = 4;
+
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+
+  const startIndex = (currentPage - 1) * productsPerPage;
+
+  const currentProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + productsPerPage,
+  );
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, category, sort]);
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-12">
@@ -151,7 +170,7 @@ function Shop() {
       {/* Products Grid */}
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProducts.map((product) => (
+          {currentProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
@@ -161,6 +180,40 @@ function Shop() {
           <p className="mt-2 text-sm text-muted">
             Try changing your search or category.
           </p>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="mt-12 flex items-center justify-center gap-3">
+          <button
+            onClick={() => setCurrentPage((prev) => prev - 1)}
+            disabled={currentPage === 1}
+            className="border border-[#d8c8b5] px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Previous
+          </button>
+
+          {Array.from({ length: totalPages }, (_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentPage(index + 1)}
+              className={`h-10 w-10 text-sm ${
+                currentPage === index + 1
+                  ? "bg-primary text-white"
+                  : "border border-[#d8c8b5]"
+              }`}
+            >
+              {index + 1}
+            </button>
+          ))}
+
+          <button
+            onClick={() => setCurrentPage((prev) => prev + 1)}
+            disabled={currentPage === totalPages}
+            className="border border-[#d8c8b5] px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Next
+          </button>
         </div>
       )}
     </main>
