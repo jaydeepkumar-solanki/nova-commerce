@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { ShoppingBag } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 const products = [
   {
@@ -86,6 +87,8 @@ function ProductDetails() {
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
 
+  const { addToCart } = useCart();
+
   const product = products.find((item) => item.id === Number(id));
 
   if (!product) {
@@ -101,8 +104,8 @@ function ProductDetails() {
       alert("Please select a size.");
       return;
     }
-
-    alert(`${product.name} added to cart!`);
+    addToCart(product, selectedSize, quantity);
+    alert("Product added to cart successfully!");
   };
 
   return (

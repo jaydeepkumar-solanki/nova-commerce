@@ -1,6 +1,9 @@
 import { Search, Heart, ShoppingBag, Menu } from "lucide-react";
+import { useCart } from "../context/CartContext";
+import { Link } from "react-router-dom";
 
 function Navbar() {
+  const { cartCount } = useCart();
   return (
     <header className="w-full border-b border-[#d8c8b5]">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
@@ -27,9 +30,15 @@ function Navbar() {
             <Heart size={20} />
           </button>
 
-          <button aria-label="Shopping cart">
+          <Link to="/cart" aria-label="Shopping cart" className="relative">
             <ShoppingBag size={20} />
-          </button>
+
+            {cartCount > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
 
           <button className="md:hidden" aria-label="Open menu">
             <Menu size={22} />

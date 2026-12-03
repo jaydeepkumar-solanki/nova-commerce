@@ -3,6 +3,8 @@ import Navbar from "./components/Navbar";
 import FeaturedProducts from "./components/FeaturedProducts";
 import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
+import { CartProvider } from "./context/CartContext";
+import Cart from "./pages/Cart";
 
 function Home() {
   return (
@@ -43,15 +45,18 @@ function Home() {
 }
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
+    <CartProvider>
+      <BrowserRouter>
+        <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/product/:id" element={<ProductDetails />} />
-      </Routes>
-    </BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 

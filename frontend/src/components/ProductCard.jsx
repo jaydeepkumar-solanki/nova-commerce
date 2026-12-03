@@ -12,6 +12,14 @@ function ProductCard({ product }) {
             alt={product.name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
+          
+          {/* Wishlist Button */}
+          <button
+            aria-label={`Add ${product.name} to wishlist`}
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:bg-primary hover:text-white"
+          >
+            <Heart size={18} />
+          </button>
 
           {product.badge && (
             <span className="absolute left-4 top-4 bg-white px-3 py-2 text-xs uppercase tracking-wider">
@@ -32,14 +40,6 @@ function ProductCard({ product }) {
           </p>
         </div>
       </Link>
-
-      {/* Wishlist Button */}
-      <button
-        aria-label={`Add ${product.name} to wishlist`}
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:bg-primary hover:text-white"
-      >
-        <Heart size={18} />
-      </button>
     </article>
   );
 }
