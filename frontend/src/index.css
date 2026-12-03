@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #f5f1e9;
+  --color-primary: #24211e;
+  --color-secondary: #d8c8b5;
+  --color-muted: #71695f;
+
+  /* Typography */
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+
+  --font-size-small: 12px;
+  --font-size-base: 16px;
+  --font-size-large: 24px;
+  --font-size-display: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}

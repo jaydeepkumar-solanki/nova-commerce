@@ -1,0 +1,44 @@
+import Navbar from "./components/Navbar";
+
+function App() {
+  return (
+    <>
+      <Navbar />
+
+      <main>
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+          {/* Hero Content */}
+          <div>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-muted">
+              Discover Your Style
+            </p>
+
+            <h1 className="mb-6 font-serif text-5xl leading-tight md:text-7xl">
+              Elegance in Every Detail.
+            </h1>
+
+            <p className="mb-8 max-w-md leading-7 text-muted">
+              Discover timeless fashion pieces designed to make every moment
+              feel special.
+            </p>
+
+            <button className="bg-primary px-8 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]">
+              Explore Collection
+            </button>
+          </div>
+
+          {/* Hero Image */}
+          <div className="h-[450px] overflow-hidden bg-secondary">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900"
+              alt="Premium fashion collection"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}
+
+export default App;
