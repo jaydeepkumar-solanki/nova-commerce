@@ -1,5 +1,5 @@
 import Navbar from "./components/Navbar";
-
+import FeaturedProducts from "./components/FeaturedProducts";
 function App() {
   return (
     <>
@@ -36,6 +36,7 @@ function App() {
             />
           </div>
         </section>
+        <FeaturedProducts />
       </main>
     </>
   );
