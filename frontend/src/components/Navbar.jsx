@@ -34,7 +34,7 @@ function Navbar() {
             <ShoppingBag size={20} />
 
             {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-white">
+              <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-black text-xs text-white">
                 {cartCount}
               </span>
             )}
