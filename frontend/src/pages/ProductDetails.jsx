@@ -171,7 +171,7 @@ function ProductDetails() {
 
         <button
           onClick={handleAddToCart}
-          className="mt-8 flex items-center justify-center gap-3 bg-primary px-8 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]"
+          className="mt-8 flex items-center justify-center gap-3 bg-olive-950 px-8 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]"
         >
           <ShoppingBag size={18} />
           Add to Cart
