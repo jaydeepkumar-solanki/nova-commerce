@@ -56,3 +56,48 @@ export const validateRegister = (req, res, next) => {
 
   next();
 };
+
+export const validateLogin = (req, res, next) => {
+  const { email, password } = req.body;
+
+  // Check required fields
+  if (!email || !password) {
+    return res.status(400).json({
+      success: false,
+      message: "Email and password are required",
+    });
+  }
+
+  // Check field types
+  if (typeof email !== "string" || typeof password !== "string") {
+    return res.status(400).json({
+      success: false,
+      message: "Email and password must be strings",
+    });
+  }
+
+  // Normalize email
+  const normalizedEmail = email.trim().toLowerCase();
+
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(normalizedEmail)) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide a valid email address",
+    });
+  }
+
+  // Validate password
+  if (password.length < 8) {
+    return res.status(400).json({
+      success: false,
+      message: "Password must be at least 8 characters",
+    });
+  }
+
+  req.body.email = normalizedEmail;
+
+  next();
+};
