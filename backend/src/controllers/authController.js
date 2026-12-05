@@ -1,6 +1,7 @@
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
+// Register user function
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -55,6 +56,7 @@ export const registerUser = async (req, res) => {
   }
 };
 
+// Login user function
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
