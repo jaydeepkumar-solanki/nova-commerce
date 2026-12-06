@@ -1,10 +1,18 @@
 import express from "express";
 
-import { createProduct } from "../controllers/productController.js";
+import {
+  createProduct,
+  getAllProducts,
+  getProductById,
+  updateProduct,
+} from "../controllers/productController.js";
 
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
 
-import { validateCreateProduct } from "../validators/productValidator.js";
+import {
+  validateCreateProduct,
+  validateUpdateProduct,
+} from "../validators/productValidator.js";
 
 const router = express.Router();
 
@@ -14,6 +22,21 @@ router.post(
   authorizeRoles("admin"),
   validateCreateProduct,
   createProduct,
+);
+
+// Get All Products
+router.get("/", getAllProducts);
+
+// Get Single Produtc
+router.get("/:id", getProductById);
+
+//
+router.put(
+  "/:id",
+  protect,
+  authorizeRoles("admin"),
+  validateUpdateProduct,
+  updateProduct,
 );
 
 export default router;
