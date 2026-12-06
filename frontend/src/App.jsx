@@ -7,6 +7,7 @@ import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
+import Login from "./pages/Login";
 
 function Home() {
   return (
@@ -58,6 +59,7 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/login" element={<Login />} />
           </Routes>
         </BrowserRouter>
       </WishlistProvider>
