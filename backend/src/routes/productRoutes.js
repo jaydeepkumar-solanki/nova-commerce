@@ -5,6 +5,7 @@ import {
   getAllProducts,
   getProductById,
   updateProduct,
+  deleteProduct,
 } from "../controllers/productController.js";
 
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
@@ -30,7 +31,7 @@ router.get("/", getAllProducts);
 // Get Single Produtc
 router.get("/:id", getProductById);
 
-//
+// Update Product only Admin
 router.put(
   "/:id",
   protect,
@@ -38,5 +39,8 @@ router.put(
   validateUpdateProduct,
   updateProduct,
 );
+
+// Delete Product only Admin
+router.delete("/:id", protect, authorizeRoles("admin"), deleteProduct);
 
 export default router;
