@@ -6,7 +6,6 @@ import ProductDetails from "./pages/ProductDetails";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import Wishlist from "./pages/Wishlist";
-
 import Cart from "./pages/Cart";
 
 function Home() {
