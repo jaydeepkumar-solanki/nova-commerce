@@ -13,6 +13,7 @@ import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
 import {
   validateCreateProduct,
   validateUpdateProduct,
+  validateProductQuery,
 } from "../validators/productValidator.js";
 
 const router = express.Router();
@@ -26,7 +27,7 @@ router.post(
 );
 
 // Get All Products
-router.get("/", getAllProducts);
+router.get("/", validateProductQuery, getAllProducts);
 
 // Get Single Produtc
 router.get("/:id", getProductById);

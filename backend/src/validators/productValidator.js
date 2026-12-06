@@ -260,3 +260,87 @@ export const validateUpdateProduct = (req, res, next) => {
 
   next();
 };
+
+export const validateProductQuery = (req, res, next) => {
+  const { page, limit, category, minPrice, maxPrice, search, sort } = req.query;
+
+  // Validate pagination.
+  if (page !== undefined) {
+    if (!/^[1-9]\d*$/.test(page)) {
+      return res.status(400).json({
+        success: false,
+        message: "Page must be a positive integer",
+      });
+    }
+  }
+
+  if (limit !== undefined) {
+    if (!/^[1-9]\d*$/.test(limit) || Number(limit) > 50) {
+      return res.status(400).json({
+        success: false,
+        message: "Limit must be between 1 and 50",
+      });
+    }
+  }
+
+  // Validate category and search.
+  for (const [field, value] of Object.entries({ category, search })) {
+    if (value !== undefined) {
+      if (typeof value !== "string" || !value.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: `${field} must be a non-empty string`,
+        });
+      }
+    }
+  }
+
+  // Validate prices.
+  for (const [field, value] of Object.entries({ minPrice, maxPrice })) {
+    if (value !== undefined) {
+      const parsedValue = Number(value);
+
+      if (
+        typeof value !== "string" ||
+        value.trim() === "" ||
+        !Number.isFinite(parsedValue) ||
+        parsedValue < 0
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: `${field} must be a valid non-negative number`,
+        });
+      }
+    }
+  }
+
+  if (
+    minPrice !== undefined &&
+    maxPrice !== undefined &&
+    Number(minPrice) > Number(maxPrice)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Minimum price cannot exceed maximum price",
+    });
+  }
+
+  // Validate sorting.
+  const allowedSortOptions = [
+    "newest",
+    "oldest",
+    "price_low",
+    "price_high",
+    "name_asc",
+    "name_desc",
+  ];
+
+  if (sort !== undefined && !allowedSortOptions.includes(sort)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid sort option",
+    });
+  }
+
+  next();
+};
