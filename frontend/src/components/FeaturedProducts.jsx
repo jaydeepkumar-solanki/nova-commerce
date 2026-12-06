@@ -1,45 +1,59 @@
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-
-const products = [
-  {
-    id: 1,
-    name: "Classic Linen Shirt",
-    category: "Men",
-    price: 2499,
-    badge: "Bestseller",
-    image:
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
-  },
-  {
-    id: 2,
-    name: "Minimal Summer Dress",
-    category: "Women",
-    price: 3299,
-    badge: "New Arrival",
-    image:
-      "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600",
-  },
-  {
-    id: 3,
-    name: "Everyday Casual Jacket",
-    category: "Men",
-    price: 4199,
-    badge: "",
-    image:
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
-  },
-  {
-    id: 4,
-    name: "Elegant Everyday Outfit",
-    category: "Women",
-    price: 2899,
-    badge: "",
-    image:
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600",
-  },
-];
+import { getProducts } from "../services/productService";
 
 function FeaturedProducts() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchFeaturedProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await getProducts({
+          limit: 50,
+          sort: "newest",
+        });
+
+        const allProducts = response.data.products;
+
+        const featuredProducts = allProducts
+          .filter((product) => product.isFeatured)
+          .slice(0, 4)
+          .map((product) => ({
+            ...product,
+            id: product._id,
+            image: product.images?.[0] || "",
+          }));
+
+        if (isMounted) {
+          setProducts(featuredProducts);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err.response?.data?.message || "Unable to load featured products.",
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchFeaturedProducts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section className="mx-auto max-w-7xl px-6 py-20">
       {/* Section Heading */}
@@ -62,12 +76,33 @@ function FeaturedProducts() {
         </a>
       </div>
 
+      {/* Loading State */}
+      {loading && (
+        <p className="py-12 text-center text-sm text-muted">
+          Loading featured products...
+        </p>
+      )}
+
+      {/* Error State */}
+      {!loading && error && (
+        <p className="py-12 text-center text-sm text-red-700">{error}</p>
+      )}
+
       {/* Product Grid */}
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {!loading && !error && products.length > 0 && (
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+
+      {/* Empty State */}
+      {!loading && !error && products.length === 0 && (
+        <p className="py-12 text-center text-sm text-muted">
+          No featured products available right now.
+        </p>
+      )}
     </section>
   );
 }
