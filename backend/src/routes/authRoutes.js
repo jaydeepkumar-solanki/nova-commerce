@@ -1,5 +1,9 @@
 import express from "express";
-import { registerUser, loginUser } from "../controllers/authController.js";
+import {
+  registerUser,
+  loginUser,
+  logoutUser,
+} from "../controllers/authController.js";
 import {
   validateRegister,
   validateLogin,
@@ -18,10 +22,13 @@ router.get("/admin-test", protect, authorizeRoles("admin"), (req, res) => {
   });
 });
 
-// Customer registration
+// Customer registration route
 router.post("/register", validateRegister, registerUser);
 
-// Customer login
+// Customer login route
 router.post("/login", validateLogin, loginUser);
+
+// Customer logout route
+router.post("/logout", protect, logoutUser);
 
 export default router;

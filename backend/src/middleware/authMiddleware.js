@@ -1,11 +1,10 @@
 import jwt from "jsonwebtoken";
+import BlacklistedToken from "../models/BlacklistedToken.js";
 
-export const protect = (req, res, next) => {
+export const protect = async (req, res, next) => {
   try {
-    // Get authorization header
     const authHeader = req.headers.authorization;
 
-    // Check whether token exists
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         success: false,
@@ -13,17 +12,25 @@ export const protect = (req, res, next) => {
       });
     }
 
-    // Extract token
     const token = authHeader.split(" ")[1];
 
-    // Verify token
+    const isBlacklisted = await BlacklistedToken.findOne({ token });
+
+    if (isBlacklisted) {
+      return res.status(401).json({
+        success: false,
+        message: "Token has been revoked. Please log in again.",
+      });
+    }
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Attach authenticated user information to request
     req.user = {
       userId: decoded.userId,
       role: decoded.role,
     };
+
+    req.token = token;
 
     next();
   } catch (error) {

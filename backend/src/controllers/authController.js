@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+import BlacklistedToken from "../models/BlacklistedToken.js";
 
 // Register user function
 export const registerUser = async (req, res) => {
@@ -113,6 +114,31 @@ export const loginUser = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Something went wrong while logging in",
+    });
+  }
+};
+
+// Logout user function
+
+export const logoutUser = async (req, res) => {
+  try {
+    const decoded = jwt.decode(req.token);
+
+    await BlacklistedToken.create({
+      token: req.token,
+      expiresAt: new Date(decoded.exp * 1000),
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged out successfully",
+    });
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Something went wrong while logging out",
     });
   }
 };
