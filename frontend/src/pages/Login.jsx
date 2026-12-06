@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
+  const navigate = useNavigate();
+  const { login, loading } = useAuth();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+
+  const [error, setError] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -16,10 +22,17 @@ function Login() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setError("");
 
-    console.log("Login form data:", formData);
+    const result = await login(formData);
+
+    if (result.success) {
+      navigate("/");
+    } else {
+      setError(result.message);
+    }
   };
 
   return (
@@ -66,11 +79,14 @@ function Login() {
             />
           </div>
 
+          {error && <p className="text-sm text-red-700">{error}</p>}
+
           <button
             type="submit"
-            className="w-full bg-olive-950 px-6 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]"
+            disabled={loading}
+            className="w-full bg-olive-900 px-6 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Sign In
+            {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 
