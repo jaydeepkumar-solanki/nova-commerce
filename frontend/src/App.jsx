@@ -12,6 +12,7 @@ import Register from "./pages/Register";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Account from "./pages/Account";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function Home() {
   return (
@@ -69,6 +70,9 @@ function App() {
               <Route path="/wishlist" element={<Wishlist />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="/account" element={<Account />} />
+              </Route>
+              <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+                <Route path="/admin" element={<AdminDashboard />} />
               </Route>
             </Routes>
           </BrowserRouter>
