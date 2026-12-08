@@ -10,6 +10,8 @@ import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Account from "./pages/Account";
 
 function Home() {
   return (
@@ -65,6 +67,9 @@ function App() {
               <Route path="/product/:id" element={<ProductDetails />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/wishlist" element={<Wishlist />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/account" element={<Account />} />
+              </Route>
             </Routes>
           </BrowserRouter>
         </WishlistProvider>
