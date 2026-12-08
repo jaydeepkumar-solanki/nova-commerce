@@ -3,6 +3,7 @@ import {
   loginUser as loginUserService,
   registerUser as registerUserService,
   logoutUser as logoutUserService,
+  getMyProfile,
 } from "../services/authService";
 
 const AuthContext = createContext(null);
@@ -119,6 +120,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         loading,
+        authChecking,
         isAuthenticated: Boolean(token && user),
         login,
         register,
