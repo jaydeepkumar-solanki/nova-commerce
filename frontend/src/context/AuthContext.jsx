@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import {
   loginUser as loginUserService,
   registerUser as registerUserService,
@@ -16,6 +16,8 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem("nova_token"));
 
   const [loading, setLoading] = useState(false);
+
+  const [authChecking, setAuthChecking] = useState(true);
 
   // Login
   const login = async (credentials) => {
@@ -80,6 +82,36 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
     }
   };
+
+  useEffect(() => {
+    const verifySession = async () => {
+      const storedToken = localStorage.getItem("nova_token");
+
+      if (!storedToken) {
+        setAuthChecking(false);
+        return;
+      }
+
+      try {
+        const response = await getMyProfile();
+
+        setUser(response.data.user);
+        setToken(storedToken);
+
+        localStorage.setItem("nova_user", JSON.stringify(response.data.user));
+      } catch (error) {
+        localStorage.removeItem("nova_token");
+        localStorage.removeItem("nova_user");
+
+        setToken(null);
+        setUser(null);
+      } finally {
+        setAuthChecking(false);
+      }
+    };
+
+    verifySession();
+  }, []);
 
   return (
     <AuthContext.Provider

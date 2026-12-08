@@ -14,7 +14,7 @@ function Cart() {
         </p>
         <Link
           to="/shop"
-          className="mt-8 inline-block bg-primary px-8 py-4 text-sm text-white"
+          className="mt-8 inline-block bg-primary px-8 py-4 text-sm text-olive-900"
         >
           Continue Shopping
         </Link>

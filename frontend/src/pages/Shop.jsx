@@ -153,7 +153,7 @@ function Shop() {
             onClick={() => handleCategoryChange(item)}
             className={`border px-5 py-2 text-sm transition ${
               category === item
-                ? "border-primary bg-primary text-white"
+                ? "border-primary bg-primary text-olive-900"
                 : "border-[#d8c8b5] hover:border-primary"
             }`}
           >
@@ -218,7 +218,7 @@ function Shop() {
               onClick={() => setCurrentPage(index + 1)}
               className={`h-10 w-10 text-sm ${
                 currentPage === index + 1
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-olive-900"
                   : "border border-[#d8c8b5]"
               }`}
             >

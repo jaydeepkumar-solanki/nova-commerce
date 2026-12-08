@@ -30,7 +30,7 @@ function Home() {
             special.
           </p>
 
-          <button className="bg-primary px-8 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]">
+          <button className="bg-olive-900 px-8 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]">
             Explore Collection
           </button>
         </div>

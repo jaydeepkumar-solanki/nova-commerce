@@ -35,7 +35,7 @@ function Wishlist() {
 
           <Link
             to="/shop"
-            className="mt-8 inline-block bg-primary px-8 py-4 text-sm uppercase tracking-widest text-white"
+            className="mt-8 inline-block bg-olive-900 px-8 py-4 text-sm uppercase tracking-widest text-white"
           >
             Explore Products
           </Link>
