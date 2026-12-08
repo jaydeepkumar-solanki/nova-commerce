@@ -1,13 +1,20 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Register() {
+  const navigate = useNavigate();
+  const { register, loading } = useAuth();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
+
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -18,19 +25,32 @@ function Register() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
+    setError("");
+    setSuccess("");
+
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
-    console.log("Registration form data:", {
-      name: formData.name,
-      email: formData.email,
+    const result = await register({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
       password: formData.password,
     });
+
+    if (result.success) {
+      setSuccess("Account created successfully! Redirecting to login...");
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+    } else {
+      setError(result.message);
+    }
   };
 
   return (
@@ -109,11 +129,16 @@ function Register() {
             />
           </div>
 
+          {error && <p className="text-sm text-red-700">{error}</p>}
+
+          {success && <p className="text-sm text-green-700">{success}</p>}
+
           <button
             type="submit"
-            className="w-full bg-olive-950 px-6 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f]"
+            disabled={loading}
+            className="w-full bg-olive-900 px-6 py-4 text-sm uppercase tracking-widest text-white transition hover:bg-[#51483f] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Create Account
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
